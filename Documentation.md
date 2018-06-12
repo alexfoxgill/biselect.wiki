@@ -36,3 +36,9 @@ barSelector.modify({ id: "1", bar: 5 }, x => x * 2) // { id: "1", bar: 10 }
 ```
 
 `Selector` comprises a `Get` and a `Set`
+
+### 5. MaybeSelector
+
+### 6. Converter
+
+### 7. MaybeConverter
