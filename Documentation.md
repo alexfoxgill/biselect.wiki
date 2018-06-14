@@ -19,30 +19,33 @@ getBarWithParams({ id: "1", bar: 5 }, { add: 1 }) // 6
 This may not seem useful at first, but a `Get` is a fundamental building block of other transformers.
 
 ### 2. Set
+
+Slightly more interesting than a `Get`, a `Set` is a function that updates some property of its input. `Set` is the other fundamental building block.
+
 ```typescript
 const setBar = Set.create<Foo, number>((foo, _, bar) => ({ ...foo, bar }))
 setBar({ id: "1", bar: 5 }, 6) // { id: "1", bar: 6 }
 ```
 
-Slightly more interesting than a `Get`, a `Set` is a function that updates some property of its input. `Set` is the other fundamental building block.
-
 ### 3. Modify
+
+`Modify` combines a `Get` and a `Set` to perform updates on an object using a given function.
+
 ```typescript
 const modifyBar = Modify.fromGetSet(getBar, setBar)
 modifyBar({ id: "1", bar: 5 }, x => x * 2) // { id: "1", bar: 10 }
 ```
 
-`Modify` combines a `Get` and a `Set` to perform updates on an object using a given function.
-
 ### 4. Selector
+
+`Selector` comprises a `Get` and a `Set`, and automatically creates a `Modify` from the two.
+
 ```typescript
 const barSelector = Selector.create(getBar, setBar)
 barSelector.get({ id: "1", bar: 5 }) // 5
 barSelector.set({ id: "1", bar: 5 }, 6) // { id: "1", bar: 6 }
 barSelector.modify({ id: "1", bar: 5 }, x => x * 2) // { id: "1", bar: 10 }
 ```
-
-`Selector` comprises a `Get` and a `Set`, and automatically creates a `Modify` from the two.
 
 ### 5. MaybeSelector
 
