@@ -5,5 +5,5 @@ To install:
 To import:
 
 ```typescript
-import {Biselect} from "Biselect" 
+import {Biselect} from "biselect" 
 ```
