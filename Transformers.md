@@ -1,5 +1,3 @@
-# Transformers
-
 Transformers are the engine of Biselect, allowing you to easily describe operations on large and complex data structures, such as a Redux store. Crucially, they are composable, which means you can build complex transformers from smaller, simpler ones.
 
 ### 1. Get
