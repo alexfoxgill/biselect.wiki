@@ -80,4 +80,37 @@ firstElementSelector.modify([], x => x + 2) // []
 
 ### 6. Converter
 
+A `Converter` is a two-way transformation between different data structures, with no information loss between the two.
+
+In this example, the `Converter` converts between a string with comma-separated-values, and a list of strings:
+
+```typescript
+const converter = Converter.fromGets<string, string[]>(str => str.split(','), list => list.join(','))
+
+converter.get("one,two,three") // ["one", "two", "three"]
+converter.reverseGet(["one", "two", "three"]) // "one,two,three"
+```
+
+A `Converter` must always roundtrip. In other words, `converter.reverseGet(converter.get(x)) === x`
+
 ### 7. MaybeConverter
+
+A `MaybeConverter` is like a `Converter`, but unreliable in the primary direction - it may return `null`, but the reverse function should always work. 
+
+In this example, the `MaybeConverter` converts between a `number` and a `string`:
+
+```typescript
+// change parseFloat into a format that returns null if it fails
+const parseNum = (str: string) => {
+  const num = parseFloat(str)
+  return isNaN(num) ? null : num
+}
+
+const maybeConverter = MaybeConverter.fromGets<string, number>(parseNum, num => num.toString())
+
+maybeConverter.get("10") // 10
+maybeConverter.get("ten") // null
+maybeConverter.reverseGet(10) // "ten"
+```
+
+A common use case for a `MaybeConverter` is narrowing down union types.
