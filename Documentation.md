@@ -9,7 +9,7 @@ A `Get` has the same shape as Redux's `mapStateToProps`. It takes an input argum
 ```typescript
 interface Foo { id: string, bar: number }
 
-const getBar = Get.create<Foo, number(foo => foo.bar)
+const getBar = Get.create<Foo, number>(foo => foo.bar)
 getBar({ id: "1", bar: 5 }) // 5
 
 const getBarWithParams = Get.create<Foo, number, { add: number }>((foo, params) => foo.bar + params.add)
