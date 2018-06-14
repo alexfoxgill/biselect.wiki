@@ -91,7 +91,9 @@ converter.get("one,two,three") // ["one", "two", "three"]
 converter.reverseGet(["one", "two", "three"]) // "one,two,three"
 ```
 
-A `Converter` must always roundtrip. In other words, `converter.reverseGet(converter.get(x)) === x`
+A `Converter` must always roundtrip. In other words,
+
+`converter.reverseGet(converter.get(x)) === x`
 
 ### 7. MaybeConverter
 
