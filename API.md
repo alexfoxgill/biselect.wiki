@@ -1,0 +1,198 @@
+## Transformer Methods
+
+* [`choose`](#choose)
+* [`combine`](#combine)
+* [`compose`](#compose)
+* [`debug`](#debug)
+* [`deepMerge`](#deepMerge)
+* [`extend`](#extend)
+* [`indexBy`](#indexBy)
+* [`get`](#get)
+* [`map`](#map)
+* [`mapParams`](#mapParams)
+* [`memoize`](#memoize)
+* [`merge`](#merge)
+* [`modify`](#modify)
+* [`prop`](#prop)
+* [`set`](#set)
+* [`withDefault`](#withDefault)
+* [`withDefaultValue`](#withDefaultValue)
+* [`withParams`](#withParams)
+
+#### `choose`
+
+Signature: `.choose(predicate: (b: B) => b is C)`
+
+Available on: `Selector`, `MaybeSelector`
+
+##### Example
+
+```typescript
+interface CSV {
+  type: 'csv'
+  delimiter: string
+}
+interface Binary {
+  type: 'binary'
+}
+type FileFormat = CSV | Binary
+const isCsv = (format: FileFormat): x is CSV => format.type === 'csv'
+
+const csvSelector = fileFormatSelector.choose(isCsv)
+```
+
+#### `combine`
+
+Signature: `.combine(other: Get<A, C>)`
+
+Available on: `Get`
+
+Merges the results of two `Get`s
+
+#### `compose`
+
+Signature: `.compose(other: Transformer<B, C>)`
+
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`
+
+Composes a transformer from A to B with one from B to C, producing one from A to C.
+
+The type of transformer returned depends on the two input transformers:
+
+| | Get | MaybeSelector | Selector | MaybeConverter | Converter |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+|Get|Get|Get|Get|Get|Get
+|MaybeSelector|Get|MaybeSelector|MaybeSelector|MaybeSelector|MaybeSelector
+|Selector|Get|MaybeSelector|Selector|MaybeSelector|Selector
+|MaybeConverter|Get|MaybeSelector|MaybeSelector|MaybeConverter|MaybeConverter
+|Converter|Get|MaybeSelector|Selector|MaybeConverter|Converter
+
+Selector composition allows you to define selectors locally to a module, then 'globalise' them by composing.
+
+##### Example
+
+```typescript
+const moduleSelector: Selector<Root, Module> = ...
+const localSelector: Selector<Module, Foo> = ...
+
+const globalSelector: Selector<Root, Foo> = moduleSelector.compose(localSelector)
+```
+
+#### `debug`
+
+Signature: `.debug()`
+
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
+
+Installs an extension that logs to the console during calls to `get`, `set` or `modify`.
+
+#### `deepMerge`
+
+Signature: `.deepMerge(a: A, [params: Params, ] partialB: DeepPartial<B>)`
+
+Available on: `Selector`, `MaybeSelector`, `Modify`
+
+Performs a deep merge on the target location, recursively overwriting any properties that are present in the `partialB` argument.
+
+##### Example
+
+```typescript
+interface Root {
+  foo: Foo
+}
+interface Foo {
+  bar: {
+    value: number
+    name: string
+  }
+  qux: boolean
+}
+
+const fooSelector: Selector<Root, Foo> = ...
+fooSelector.deepMerge(root, { bar: { value: 2 } })
+```
+
+#### `extend`
+
+Signature: `.extend(extension: Extension)`
+
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
+
+Returns a new version of the transformer with the given extension installed.
+
+#### `indexBy`
+
+Signature: `.indexBy(key: string, [defaultValue: C])`
+
+Available on: `Selector`, `MaybeSelector`
+
+Composes the selector with a `MaybeSelector` that looks up a value by a key added to the `Params` object. If `defaultValue` is given, the `MaybeSelector` is converted into a `Selector` with `defaultValue` returned if the key does not exist.
+
+##### Example
+
+```typescript
+interface Root {
+  foos: Foos
+}
+type Foos = { [key: string]: number }
+
+const root: Root = {
+  foos: {
+    "a": 1,
+    "b": 2
+  }
+}
+
+const foosSelector: Selector<Root, Foos> = ...
+const fooSelector = foosSelector.indexBy('fooId')
+
+// 2
+const b = fooSelector.get(root, { fooId: "b" })
+
+// null
+const x = fooSelector.get(root, { fooId: "x" })
+```
+
+#### `get`
+
+Signature: `.get`
+
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`
+
+Returns the `Get` associated with this transformer. Can be called immediately as a function, or further transformed.
+
+##### Example
+
+```typescript
+const fooSelector: Selector<Root, Foo> = ...
+const fooGet: Get<Root, Foo> = fooSelector.get
+
+fooGet(root) // returns a Foo
+```
+
+#### `map`
+
+Signature: `.map(mapFn: (b: B, params: Params) => C)`
+
+Available on: `Get`
+
+Modifies the value returned by the `Get` according to a function.
+
+Only available on `Get` because the inverse operation would need to be supplied for any other transformer, whereas `Get` only works one-way. If you need a two-way transformation, this is what a `Converter` does.
+
+##### Example
+
+```typescript
+const getNumber: Get<Root, number> = ...
+const getString: Get<Root, string> = getNumber.map(x => x.toString())
+```
+
+#### `mapParams`
+#### `memoize`
+#### `merge`
+#### `modify`
+#### `prop`
+#### `set`
+#### `withDefault`
+#### `withDefaultValue`
+#### `withParams`
