@@ -209,9 +209,21 @@ const getString: Get<Root, string> = getNumber.map(x => x.toString())
 
 #### `mapParams`
 
+Signature: `.mapParams<P2>(fn: (x: P2) => Params)`
+
+Available on: `Selector`, `MaybeSelector`
+
+Allows the introduction of new parameters by defining a mapping onto the existing ones
+
 ---
 
 #### `memoize`
+
+Signature: `.memoize()`
+
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`
+
+Applies the Memoize extension which performs a reference equality check on the input (and a shallow equality check on the parameters) for the `Get` part of a selector. Subsequent selectors also have the memoization applied.
 
 ---
 
