@@ -171,7 +171,7 @@ const x = fooSelector.get(root, { fooId: "x" })
 
 #### `get`
 
-Signature: `.get`
+Signature: `.get[(a: A, [params: Params])]`
 
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`
 
@@ -190,7 +190,7 @@ fooGet(root) // returns a Foo
 
 #### `map`
 
-Signature: `.map(mapFn: (b: B, params: Params) => C)`
+Signature: `.map(mapFn: (B, Params) => C)`
 
 Available on: `Get`
 
@@ -209,7 +209,7 @@ const getString: Get<Root, string> = getNumber.map(x => x.toString())
 
 #### `mapParams`
 
-Signature: `.mapParams<P2>(fn: (x: P2) => Params)`
+Signature: `.mapParams<P2>(fn: P2 => Params)`
 
 Available on: `Selector`, `MaybeSelector`
 
@@ -221,7 +221,7 @@ Allows the introduction of new parameters by defining a mapping onto the existin
 
 Signature: `.memoize()`
 
-Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`
+Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Modify`
 
 Applies the Memoize extension which performs a reference equality check on the input (and a shallow equality check on the parameters) for the `Get` part of a selector. Subsequent selectors also have the memoization applied.
 
@@ -229,13 +229,45 @@ Applies the Memoize extension which performs a reference equality check on the i
 
 #### `merge`
 
+Signature: `.merge(a: A, [params: Params, ] partialB: Partial<B>)`
+
+Available on: `Selector`, `MaybeSelector`, `Modify`
+
+Performs a shallow merge on the target location, overwriting properties from `partialB`
+
 ---
 
 #### `modify`
 
+Signature: `.modify[(a: A, [params: Params, ] f: A => A)]`
+
+Available on: `Selector`, `MaybeSelector`
+
+Returns a `Modify`, which applies a given function to the target location. Can be called immediately as a function, or further transformed.
+
 ---
 
 #### `prop`
+
+Signature: `.prop<K extends keyof B>(key: K)`
+
+Available on: `Selector`, `MaybeSelector`
+
+Returns a new selector targetting the given property
+
+##### Example
+
+```typescript
+interface Foo {
+  bar: Bar
+}
+interface Bar {
+  value: number
+}
+
+const barSelector: Selector<Foo, Bar> = ...
+const valueSelector = barSelector.prop('value')
+```
 
 ---
 
