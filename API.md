@@ -19,6 +19,8 @@
 * [`withDefaultValue`](#withDefaultValue)
 * [`withParams`](#withParams)
 
+---
+
 #### `choose`
 
 Signature: `.choose(predicate: (b: B) => b is C)`
@@ -41,6 +43,8 @@ const isCsv = (format: FileFormat): x is CSV => format.type === 'csv'
 const csvSelector = fileFormatSelector.choose(isCsv)
 ```
 
+---
+
 #### `combine`
 
 Signature: `.combine(other: Get<A, C>)`
@@ -48,6 +52,8 @@ Signature: `.combine(other: Get<A, C>)`
 Available on: `Get`
 
 Merges the results of two `Get`s
+
+---
 
 #### `compose`
 
@@ -78,6 +84,8 @@ const localSelector: Selector<Module, Foo> = ...
 const globalSelector: Selector<Root, Foo> = moduleSelector.compose(localSelector)
 ```
 
+---
+
 #### `debug`
 
 Signature: `.debug()`
@@ -85,6 +93,8 @@ Signature: `.debug()`
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
 
 Installs an extension that logs to the console during calls to `get`, `set` or `modify`.
+
+---
 
 #### `deepMerge`
 
@@ -112,6 +122,8 @@ const fooSelector: Selector<Root, Foo> = ...
 fooSelector.deepMerge(root, { bar: { value: 2 } })
 ```
 
+---
+
 #### `extend`
 
 Signature: `.extend(extension: Extension)`
@@ -119,6 +131,8 @@ Signature: `.extend(extension: Extension)`
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
 
 Returns a new version of the transformer with the given extension installed.
+
+---
 
 #### `indexBy`
 
@@ -153,6 +167,8 @@ const b = fooSelector.get(root, { fooId: "b" })
 const x = fooSelector.get(root, { fooId: "x" })
 ```
 
+---
+
 #### `get`
 
 Signature: `.get`
@@ -169,6 +185,8 @@ const fooGet: Get<Root, Foo> = fooSelector.get
 
 fooGet(root) // returns a Foo
 ```
+
+---
 
 #### `map`
 
@@ -187,12 +205,38 @@ const getNumber: Get<Root, number> = ...
 const getString: Get<Root, string> = getNumber.map(x => x.toString())
 ```
 
+---
+
 #### `mapParams`
+
+---
+
 #### `memoize`
+
+---
+
 #### `merge`
+
+---
+
 #### `modify`
+
+---
+
 #### `prop`
+
+---
+
 #### `set`
+
+---
+
 #### `withDefault`
+
+---
+
 #### `withDefaultValue`
+
+---
+
 #### `withParams`
