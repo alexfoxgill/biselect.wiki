@@ -1,2 +1,2 @@
-[Transformers](Transformers)
-[API](API)
+* Introduction to [Transformers](Transformers)
+* [API](API)
