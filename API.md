@@ -211,7 +211,7 @@ const getString: Get<Root, string> = getNumber.map(x => x.toString())
 
 Signature: `.mapParams<P2>(fn: P2 => Params)`
 
-Available on: `Selector`, `MaybeSelector`
+Available on: `Selector`, `MaybeSelector`, `Get`, `Set`, `Modify`
 
 Allows the introduction of new parameters by defining a mapping onto the existing ones
 
@@ -273,14 +273,38 @@ const valueSelector = barSelector.prop('value')
 
 #### `set`
 
+Signature: `.set[(a: A, [params: Params], b: B)]
+
+Available on: `Selector`, `MaybeSelector`
+
+Returns a `Set`, which updates the object at the target location. Can be called immediately as a function, or further transformed.
+
 ---
 
 #### `withDefault`
+
+Signature: `.withDefault(ifNull: (A, Params) => B)`
+
+Available on: `MaybeSelector`
+
+Converts the `MaybeSelector` into a `Selector` by using the given function as a backup if the value at the target location does not exist.
 
 ---
 
 #### `withDefaultValue`
 
+Signature: `.withDefault(ifNull: B)`
+
+Available on: `MaybeSelector`
+
+Converts the `MaybeSelector` into a `Selector` by using the given value as a backup if the value at the target location does not exist.
+
 ---
 
 #### `withParams`
+
+Signature: `.withParams(params: Partial<Params>)`
+
+Available on: `Selector`, `MaybeSelector`, `Get`, `Set`
+
+Supplies the given parameters to the selector so that they won't subsequently be required.
