@@ -1,4 +1,3 @@
-* API
 * Extensions
   * Memoize
   * Debug
