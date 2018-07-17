@@ -130,7 +130,7 @@ Signature: `.extend(extension: Extension)`
 
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
 
-Returns a new version of the transformer with the given [extension](Extension) installed.
+Returns a new version of the transformer with the given [extension](Extensions) installed.
 
 ---
 
