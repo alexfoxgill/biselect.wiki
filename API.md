@@ -92,7 +92,7 @@ Signature: `.debug()`
 
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Set`, `Modify`
 
-Installs an extension that logs to the console during calls to `get`, `set` or `modify`.
+Installs the [Debug extension](../Extensions#debug) that logs to the console during calls to `get`, `set` or `modify`.
 
 ---
 
@@ -223,7 +223,7 @@ Signature: `.memoize()`
 
 Available on: `Selector`, `MaybeSelector`, `Converter`, `MaybeConverter`, `Get`, `Modify`
 
-Applies the Memoize extension which performs a reference equality check on the input (and a shallow equality check on the parameters) for the `Get` part of a selector. Subsequent selectors also have the memoization applied.
+Applies the [Memoize extension](../Extensions#memoize) which performs a reference equality check on the input (and a shallow equality check on the parameters) for the `Get` part of a selector. Subsequent selectors also have the memoization applied.
 
 ---
 
