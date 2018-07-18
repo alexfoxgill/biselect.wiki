@@ -106,7 +106,7 @@ Signature:
 
 Available on: `Selector`, `MaybeSelector`, `Modify`
 
-Performs a deep merge on the target location, recursively overwriting any properties that are present in the `partialB` argument. When only the `partialB` argument is provided, a chainable `Update` is returned.
+Performs a deep merge on the target location, recursively overwriting any properties that are present in the `partialB` argument. When only the `partialB` argument is provided, a [chainable `Update`](#chainable-updates) is returned.
 
 ##### Example
 
@@ -241,7 +241,7 @@ Signature:
 
 Available on: `Selector`, `MaybeSelector`, `Modify`
 
-Performs a shallow merge on the target location, overwriting properties from `partialB`. If only `partialB` is provided, returns a chainable `Update`.
+Performs a shallow merge on the target location, overwriting properties from `partialB`. If only `partialB` is provided, returns a [chainable `Update`](#chainable-updates).
 
 ---
 
@@ -255,7 +255,7 @@ Signature:
 
 Available on: `Selector`, `MaybeSelector`
 
-Returns a `Modify`, which applies a given function to the target location. Can be called immediately as a function, or further transformed. If only the modifier function is provided, returns a chainable `Update`.
+Returns a `Modify`, which applies a given function to the target location. Can be called immediately as a function, or further transformed. If only the modifier function is provided, returns a [chainable `Update`](#chainable-updates).
 
 ---
 
@@ -293,7 +293,7 @@ Signature:
 
 Available on: `Selector`, `MaybeSelector`
 
-Returns a `Set`, which updates the object at the target location. Can be called immediately as a function, or further transformed. If only the `b` parameter is provided, returns a chainable `Update`.
+Returns a `Set`, which updates the object at the target location. Can be called immediately as a function, or further transformed. If only the `b` parameter is provided, returns a [chainable `Update`](#chainable-updates).
 
 ---
 
