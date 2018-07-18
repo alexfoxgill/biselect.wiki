@@ -1,3 +1,5 @@
+This page is written with the convention that `A` is the "source" type of the selector, `Params` is the optional parameter type and `B` is the "target" type
+
 * **Transformer Methods**
   * [`choose`](#choose)
   * [`combine`](#combine)
