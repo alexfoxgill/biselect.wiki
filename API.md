@@ -1,23 +1,23 @@
-## Transformer Methods
-
-* [`choose`](#choose)
-* [`combine`](#combine)
-* [`compose`](#compose)
-* [`debug`](#debug)
-* [`deepMerge`](#deepmerge)
-* [`extend`](#extend)
-* [`indexBy`](#indexby)
-* [`get`](#get)
-* [`map`](#map)
-* [`mapParams`](#mapparams)
-* [`memoize`](#memoize)
-* [`merge`](#merge)
-* [`modify`](#modify)
-* [`prop`](#prop)
-* [`set`](#set)
-* [`withDefault`](#withdefault)
-* [`withDefaultValue`](#withdefaultvalue)
-* [`withParams`](#withparams)
+* **Transformer Methods**
+  * [`choose`](#choose)
+  * [`combine`](#combine)
+  * [`compose`](#compose)
+  * [`debug`](#debug)
+  * [`deepMerge`](#deepmerge)
+  * [`extend`](#extend)
+  * [`indexBy`](#indexby)
+  * [`get`](#get)
+  * [`map`](#map)
+  * [`mapParams`](#mapparams)
+  * [`memoize`](#memoize)
+  * [`merge`](#merge)
+  * [`modify`](#modify)
+  * [`prop`](#prop)
+  * [`set`](#set)
+  * [`withDefault`](#withdefault)
+  * [`withDefaultValue`](#withdefaultvalue)
+  * [`withParams`](#withparams)
+* **[Chainable Updates](#chainable-updates)**
 
 ---
 
