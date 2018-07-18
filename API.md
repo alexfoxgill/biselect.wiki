@@ -98,11 +98,15 @@ Installs the [Debug extension](Extensions#debug) that logs to the console during
 
 #### `deepMerge`
 
-Signature: `.deepMerge(a: A, [params: Params, ] partialB: DeepPartial<B>)`
+Signature:
+```typescript
+.deepMerge(a: A, [params: Params, ] partialB: DeepPartial<B>): A
+.deepMerge(partialB: DeepPartial<B>): Update<A, Params>
+```
 
 Available on: `Selector`, `MaybeSelector`, `Modify`
 
-Performs a deep merge on the target location, recursively overwriting any properties that are present in the `partialB` argument.
+Performs a deep merge on the target location, recursively overwriting any properties that are present in the `partialB` argument. When only the `partialB` argument is provided, a chainable `Update` is returned.
 
 ##### Example
 
@@ -229,21 +233,29 @@ Applies the [Memoize extension](Extensions#memoize) which performs a reference e
 
 #### `merge`
 
-Signature: `.merge(a: A, [params: Params, ] partialB: Partial<B>)`
+Signature:
+```typescript
+.merge(a: A, [params: Params, ] partialB: Partial<B>): A
+.merge(partialB: Partial<B>): Update<A, Params>
+```
 
 Available on: `Selector`, `MaybeSelector`, `Modify`
 
-Performs a shallow merge on the target location, overwriting properties from `partialB`
+Performs a shallow merge on the target location, overwriting properties from `partialB`. If only `partialB` is provided, returns a chainable `Update`.
 
 ---
 
 #### `modify`
 
-Signature: `.modify[(a: A, [params: Params, ] f: A => A)]`
+Signature:
+```typescript
+.modify(a: A, [params: Params, ] f: B => B): A
+.modify(f: B => B): Update<A, Params>
+```
 
 Available on: `Selector`, `MaybeSelector`
 
-Returns a `Modify`, which applies a given function to the target location. Can be called immediately as a function, or further transformed.
+Returns a `Modify`, which applies a given function to the target location. Can be called immediately as a function, or further transformed. If only the modifier function is provided, returns a chainable `Update`.
 
 ---
 
@@ -273,11 +285,15 @@ const valueSelector = barSelector.prop('value')
 
 #### `set`
 
-Signature: `.set[(a: A, [params: Params], b: B)]
+Signature:
+```typescript
+.set(a: A, [params: Params], b: B): A
+.set(b: B): Update<A, Params>
+```
 
 Available on: `Selector`, `MaybeSelector`
 
-Returns a `Set`, which updates the object at the target location. Can be called immediately as a function, or further transformed.
+Returns a `Set`, which updates the object at the target location. Can be called immediately as a function, or further transformed. If only the `b` parameter is provided, returns a chainable `Update`.
 
 ---
 
