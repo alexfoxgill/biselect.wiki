@@ -324,3 +324,15 @@ Signature: `.withParams(params: Partial<Params>)`
 Available on: `Selector`, `MaybeSelector`, `Get`, `Set`
 
 Supplies the given parameters to the selector so that they won't subsequently be required.
+
+---
+
+## Chainable Updates
+
+The updater methods [`.set`](#set), [`.modify`](#modify), [`.merge`](#merge) and [`.deepMerge`](#deepmerge) can all be called with a single parameter, returning an `Update<A, Params>`. This is a function that can be applied directly or chained to create a series of transformations:
+
+```typescript
+const updated = firstNameSelector.set("Brian")
+  .andThen(ageSelector.modify(x => x + 1))
+  .applyTo(state, { userId })
+```
