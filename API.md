@@ -25,6 +25,8 @@ This page is written with the convention that `A` is the "source" type of the se
 
 #### `choose`
 
+Narrows down a selector to a subtype of `B`
+
 Signature: `.choose(predicate: (b: B) => b is C)`
 
 Available on: `Selector`, `MaybeSelector`
